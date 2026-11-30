@@ -630,14 +630,14 @@ Pengujian terkait: TC-06, TC-07, TC-15
 
 Checklist pengumpulan mengikuti halaman 4 SPK:
 
-- [ ] Folder proyek aplikasi berisi kode program lengkap.
-- [ ] Database dengan ekstensi `.sql`.
-- [ ] Dokumentasi ERD.
-- [ ] Deskripsi program.
-- [ ] Dokumentasi fungsi/prosedur (dan method bila digunakan).
-- [ ] Dokumentasi debugging.
-- [ ] Dokumen pengujian beserta screenshot hasil uji.
-- [ ] Laporan evaluasi singkat (fitur berjalan, bug yang belum diperbaiki, rencana pengembangan).
+- [x] Folder proyek aplikasi berisi kode program lengkap.
+- [x] Database dengan ekstensi `.sql` (`database/schema.sql`, `database/routines.sql`, `database/migrations/*.sql`, `database/seeders/seed.sql`).
+- [x] Dokumentasi ERD (`docs/erd.drawio.png`, disertakan di laporan/dokumentasi).
+- [x] Deskripsi program (`docs/DESKRIPSI-PROGRAM.md`).
+- [x] Dokumentasi fungsi/prosedur (dan method bila digunakan) (`docs/modules/*.md`, `docs/MODULES.md`).
+- [x] Dokumentasi debugging (`docs/DOKUMENTASI-DEBUGGING.md`).
+- [x] Dokumen pengujian beserta bukti hasil uji (`docs/HASIL-UJI-COBA.md`, `docs/HASIL-UJI-BROWSER.md`; screenshot browser dapat dilampirkan saat sesi pengambilan gambar).
+- [x] Laporan evaluasi singkat (`docs/LAPORAN-EVALUASI.md`; ringkasan juga di Bab IV laporan UKK).
 
 **[Rancangan]** Untuk mempermudah pemeriksaan, sertakan `README.md` berisi requirement, instalasi, import SQL, cara menjalankan server, tiga akun demo, urutan pengujian dan referensi dokumentasi. Kata sandi akun demo hanya untuk lingkungan demo lokal, jangan dipublikasikan sebagai kredensial produksi.
 

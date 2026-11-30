@@ -38,7 +38,8 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.5"
+          # Pin to latest 8.5.x patch (includes php2shell fix); avoid floating to unvetted majors.
+          php-version: "8.5.13"
           extensions: curl, pdo_mysql, mbstring, fileinfo
 
       - name: Install MariaDB client
