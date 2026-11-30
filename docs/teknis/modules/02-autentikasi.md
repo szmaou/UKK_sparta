@@ -29,18 +29,18 @@ Dokumen ini menjelaskan login, logout, identitas berbasis sesi, dan pembatasan p
 | `/login` | POST | `AuthController::login` | Publik, tetapi wajib CSRF dari front controller. |
 | `/logout` | POST | `AuthController::logout` | Wajib login dan CSRF. |
 
-Definisi route ada di [`app/routes.php`](../../app/routes.php). Pemeriksaan login, role, dan CSRF dilakukan terpusat di [`app/Core/App.php`](../../app/Core/App.php); lihat [01 — Core dan Keamanan](01-core-dan-keamanan.md).
+Definisi route ada di [`app/routes.php`](../../../app/routes.php). Pemeriksaan login, role, dan CSRF dilakukan terpusat di [`app/Core/App.php`](../../../app/Core/App.php); lihat [01 — Core dan Keamanan](01-core-dan-keamanan.md).
 
 ## 4. Dependensi
 
-- [`app/Controllers/AuthController.php`](../../app/Controllers/AuthController.php)
-- [`app/Services/Auth.php`](../../app/Services/Auth.php)
-- [`app/Models/LoginThrottle.php`](../../app/Models/LoginThrottle.php)
-- [`app/Models/User.php`](../../app/Models/User.php) untuk `findActiveByUsername` dan `findActiveById`.
-- [`app/Models/ActivityLog.php`](../../app/Models/ActivityLog.php) untuk audit `login` dan `logout`.
-- [`app/Core/Session.php`](../../app/Core/Session.php) dan [`app/Core/View.php`](../../app/Core/View.php).
-- Helper `dashboard_path()` dan `redirect()` dari [`app/helpers.php`](../../app/helpers.php).
-- Tabel `users` dan `login_attempts` dari [`database/schema.sql`](../../database/schema.sql).
+- [`app/Controllers/AuthController.php`](../../../app/Controllers/AuthController.php)
+- [`app/Services/Auth.php`](../../../app/Services/Auth.php)
+- [`app/Models/LoginThrottle.php`](../../../app/Models/LoginThrottle.php)
+- [`app/Models/User.php`](../../../app/Models/User.php) untuk `findActiveByUsername` dan `findActiveById`.
+- [`app/Models/ActivityLog.php`](../../../app/Models/ActivityLog.php) untuk audit `login` dan `logout`.
+- [`app/Core/Session.php`](../../../app/Core/Session.php) dan [`app/Core/View.php`](../../../app/Core/View.php).
+- Helper `dashboard_path()` dan `redirect()` dari [`app/helpers.php`](../../../app/helpers.php).
+- Tabel `users` dan `login_attempts` dari [`database/schema.sql`](../../../database/schema.sql).
 
 ## 5. Alur proses
 
@@ -91,7 +91,7 @@ Batas panjang login: username 50 byte, password 200 byte. Pembuatan akun memakai
 
 ## 8. Inventaris method
 
-### [`app/Controllers/AuthController.php`](../../app/Controllers/AuthController.php)
+### [`app/Controllers/AuthController.php`](../../../app/Controllers/AuthController.php)
 
 | Method | Input | Output | Perilaku aktual |
 |---|---|---|---|
@@ -100,7 +100,7 @@ Batas panjang login: username 50 byte, password 200 byte. Pembuatan akun memakai
 | `login(): void` | `$_POST['username']`, `$_POST['password']` | Redirect atau HTML error | Menjalankan validasi, lockout, verifikasi, pencatatan kegagalan, audit login, dan redirect. |
 | `logout(): void` | Sesi aktif | Redirect | Mencatat audit logout bila pengguna ada, menghancurkan sesi, lalu redirect ke `/login`. |
 
-### [`app/Services/Auth.php`](../../app/Services/Auth.php)
+### [`app/Services/Auth.php`](../../../app/Services/Auth.php)
 
 | Method | Input | Output | Perilaku aktual |
 |---|---|---|---|
@@ -112,7 +112,7 @@ Batas panjang login: username 50 byte, password 200 byte. Pembuatan akun memakai
 
 Konstanta privat `DUMMY_HASH` berisi hash bcrypt untuk verifikasi palsu. Nilainya tidak dimuat di dokumen ini.
 
-### [`app/Models/LoginThrottle.php`](../../app/Models/LoginThrottle.php)
+### [`app/Models/LoginThrottle.php`](../../../app/Models/LoginThrottle.php)
 
 | Method | Input | Output | Perilaku aktual |
 |---|---|---|---|
@@ -128,10 +128,10 @@ Belum ada pengujian yang dijalankan untuk dokumen ini.
 
 | Berkas pengujian | Cakupan yang terlihat dari isi berkas |
 |---|---|
-| [`tests/http_auth_test.php`](../../tests/http_auth_test.php) | Halaman login dan CSRF, cookie `HttpOnly`, redirect anonim, penolakan password salah, akun nonaktif, username tidak dikenal, login tiap peran, dashboard, dan throttle lima/keenam percobaan termasuk `Retry-After` serta pemulihan. |
-| [`tests/security_test.php`](../../tests/security_test.php) | Kontrak sesi, CSRF, regenerasi, HTTPS, dummy hash bcrypt, route publik/privat, dan batas akses role. |
-| [`tests/http_users_test.php`](../../tests/http_users_test.php) | Perilaku sesi setelah akun dinonaktifkan. |
-| [`tests/database/schema_test.php`](../../tests/database/schema_test.php) | Struktur tabel `users` dan `login_attempts`, enum role, serta akun demo. |
+| [`tests/http_auth_test.php`](../../../tests/http_auth_test.php) | Halaman login dan CSRF, cookie `HttpOnly`, redirect anonim, penolakan password salah, akun nonaktif, username tidak dikenal, login tiap peran, dashboard, dan throttle lima/keenam percobaan termasuk `Retry-After` serta pemulihan. |
+| [`tests/security_test.php`](../../../tests/security_test.php) | Kontrak sesi, CSRF, regenerasi, HTTPS, dummy hash bcrypt, route publik/privat, dan batas akses role. |
+| [`tests/http_users_test.php`](../../../tests/http_users_test.php) | Perilaku sesi setelah akun dinonaktifkan. |
+| [`tests/database/schema_test.php`](../../../tests/database/schema_test.php) | Struktur tabel `users` dan `login_attempts`, enum role, serta akun demo. |
 
 ## 10. Catatan dan risiko
 

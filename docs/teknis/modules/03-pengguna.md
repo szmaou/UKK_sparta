@@ -32,17 +32,17 @@ Dokumen ini menjelaskan pengelolaan akun pengguna oleh Admin. Akun tidak dihapus
 | `/admin/users/{id}/edit` | POST | `UserController::update` | Role `admin` dan CSRF. |
 | `/admin/users/{id}/delete` | POST | `UserController::destroy` | Role `admin` dan CSRF. |
 
-Route didaftarkan oleh loop master data di [`app/routes.php`](../../app/routes.php). Front controller di [`app/Core/App.php`](../../app/Core/App.php) menangani login, role, dan CSRF.
+Route didaftarkan oleh loop master data di [`app/routes.php`](../../../app/routes.php). Front controller di [`app/Core/App.php`](../../../app/Core/App.php) menangani login, role, dan CSRF.
 
 ## 4. Dependensi
 
-- [`app/Controllers/UserController.php`](../../app/Controllers/UserController.php)
-- [`app/Models/User.php`](../../app/Models/User.php)
-- [`app/Models/ActivityLog.php`](../../app/Models/ActivityLog.php)
-- [`app/Services/Auth.php`](../../app/Services/Auth.php) untuk identitas admin yang sedang bertindak.
-- [`app/Core/Session.php`](../../app/Core/Session.php) untuk flash message dan CSRF.
-- [`app/Core/View.php`](../../app/Core/View.php)
-- Tabel `users`, `activity_logs`, dan referensi `peminjaman`/`pengembalian` di [`database/schema.sql`](../../database/schema.sql).
+- [`app/Controllers/UserController.php`](../../../app/Controllers/UserController.php)
+- [`app/Models/User.php`](../../../app/Models/User.php)
+- [`app/Models/ActivityLog.php`](../../../app/Models/ActivityLog.php)
+- [`app/Services/Auth.php`](../../../app/Services/Auth.php) untuk identitas admin yang sedang bertindak.
+- [`app/Core/Session.php`](../../../app/Core/Session.php) untuk flash message dan CSRF.
+- [`app/Core/View.php`](../../../app/Core/View.php)
+- Tabel `users`, `activity_logs`, dan referensi `peminjaman`/`pengembalian` di [`database/schema.sql`](../../../database/schema.sql).
 - Konstanta `User::ROLES`, `User::PER_PAGE`, dan `User::MAX_PASSWORD_BYTES`.
 
 ## 5. Alur proses
@@ -90,7 +90,7 @@ Catatan validasi panjang password memakai `strlen()`, sehingga batas dihitung da
 
 ## 8. Inventaris method
 
-### [`app/Controllers/UserController.php`](../../app/Controllers/UserController.php)
+### [`app/Controllers/UserController.php`](../../../app/Controllers/UserController.php)
 
 | Method | Input | Output | Perilaku aktual |
 |---|---|---|---|
@@ -110,7 +110,7 @@ Catatan validasi panjang password memakai `strlen()`, sehingga batas dihitung da
 | `actorId(): int` (private) | Sesi | ID admin | Mengembalikan ID pengguna atau 0 bila tidak ada. |
 | `render(string $template, array $data, int $status = 200): void` (private) | Template, data, status | HTML | Mengambil dan menghapus flash `flash_success`/`flash_error`, lalu merender dengan kontrak view. |
 
-### [`app/Models/User.php`](../../app/Models/User.php)
+### [`app/Models/User.php`](../../../app/Models/User.php)
 
 | Method | Input | Output | Perilaku aktual |
 |---|---|---|---|
@@ -135,10 +135,10 @@ Belum ada pengujian yang dijalankan untuk dokumen ini.
 
 | Berkas pengujian | Cakupan yang terlihat dari isi berkas |
 |---|---|
-| [`tests/http_users_test.php`](../../tests/http_users_test.php) | Akses role, CSRF, tambah/ubah pengguna, hash password, audit tanpa password, pencarian, pagination, validasi field, guard akun sendiri, dan deaktivasi. |
-| [`tests/http_auth_test.php`](../../tests/http_auth_test.php) | Login per peran dan perilaku sesi. |
-| [`tests/security_test.php`](../../tests/security_test.php) | Route privat dan pembatasan role. |
-| [`tests/database/schema_test.php`](../../tests/database/schema_test.php) | Struktur `users`, enum role, unique username, dan foreign key audit. |
+| [`tests/http_users_test.php`](../../../tests/http_users_test.php) | Akses role, CSRF, tambah/ubah pengguna, hash password, audit tanpa password, pencarian, pagination, validasi field, guard akun sendiri, dan deaktivasi. |
+| [`tests/http_auth_test.php`](../../../tests/http_auth_test.php) | Login per peran dan perilaku sesi. |
+| [`tests/security_test.php`](../../../tests/security_test.php) | Route privat dan pembatasan role. |
+| [`tests/database/schema_test.php`](../../../tests/database/schema_test.php) | Struktur `users`, enum role, unique username, dan foreign key audit. |
 
 ## 10. Catatan dan risiko
 

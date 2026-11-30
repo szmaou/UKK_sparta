@@ -511,7 +511,7 @@ Catat di sini sebelum mengklaim sesuatu "sudah didesain":
 4. **Detail halaman** — peminjaman/pengembalian tidak punya halaman detail terpisah; informasi ada di baris tabel dan form koreksi.
 5. **Dark mode** — sengaja tidak disediakan.
 6. **Cetak** — hanya laporan Petugas; belum ada cetak bukti pinjam/kembali.
-7. **Rujukan silang handoff** — `docs/DESIGN-HANDOFF.md` mengutip Section 9.3/9.4/9.5 dokumen ini; nomor bagian itu dipertahankan agar rujukan tetap valid.
+7. **Rujukan silang handoff** — `docs/produk/DESIGN-HANDOFF.md` mengutip Section 9.3/9.4/9.5 dokumen ini; nomor bagian itu dipertahankan agar rujukan tetap valid.
 8. **Label kata sandi** — login memakai `Kata sandi`, form pengguna memakai `Password`. Standar dokumen: `Kata sandi`; samakan saat form pengguna disentuh.
 
 Perubahan UI yang menyentuh salah satu poin di atas wajib memperbarui bagian ini

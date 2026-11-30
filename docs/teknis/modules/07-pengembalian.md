@@ -48,25 +48,25 @@ Tidak ada route Admin untuk membuat pengembalian. Baris `pengembalian` hanya dib
 
 | Dependensi | Peran aktual |
 |---|---|
-| [`app/bootstrap.php`](../../app/bootstrap.php) | Merakit `Pengembalian`, `Pengaturan`, `PengembalianService`, `Auth`, `Session`, `View`, dan controller. `PengembalianService` dibuat tanpa argumen. |
-| [`app/Models/Pengaturan.php`](../../app/Models/Pengaturan.php) | Menyediakan `tarifDenda()` dari tabel `pengaturan`, kunci `tarif_denda`; nilai hilang atau tidak valid menjadi 0. Detail pengelolaan tarif ada di [11 — Pengaturan](11-pengaturan.md). |
-| [`app/Models/ActivityLog.php`](../../app/Models/ActivityLog.php) | Menulis audit aplikasi. |
-| [`app/Services/Auth.php`](../../app/Services/Auth.php) | Menyediakan identitas pengguna sesi. |
-| [`app/Core/Session.php`](../../app/Core/Session.php) | Menyimpan flash message dan token CSRF. |
-| [`app/Core/View.php`](../../app/Core/View.php) | Merender template dengan status HTTP. |
-| [`app/Models/Pengembalian.php`](../../app/Models/Pengembalian.php) | Query, transaksi, row lock, mutasi pengembalian, mutasi stok, dan perhitungan hari terlambat. |
-| [`app/Services/PengembalianService.php`](../../app/Services/PengembalianService.php) | Validasi tanggal dan kondisi, normalisasi filter, dan pembatasan panjang pencarian. |
-| [`database/schema.sql`](../../database/schema.sql) | Tabel `pengembalian`, `peminjaman`, `alat`, dan `activity_logs`; unique `peminjaman_id`, check jumlah/denda, foreign key, dan enum kondisi. |
-| [`database/routines.sql`](../../database/routines.sql) | Fungsi `fn_hitung_denda` dan trigger `trg_peminjaman_audit_update`. |
-| [`app/Views/peminjam/pengembalian/index.php`](../../app/Views/peminjam/pengembalian/index.php) | Daftar pengembalian Peminjam dan tombol pengajuan. |
-| [`app/Views/petugas/pengembalian/index.php`](../../app/Views/petugas/pengembalian/index.php) | Monitoring, filter status, pencarian, dan tautan verifikasi. |
-| [`app/Views/petugas/pengembalian/form.php`](../../app/Views/petugas/pengembalian/form.php) | Form tanggal diterima, kondisi, ringkasan pinjaman, dan tarif denda saat ini. |
-| [`app/Views/admin/pengembalian/index.php`](../../app/Views/admin/pengembalian/index.php) | Daftar dan filter data pengembalian Admin. |
-| [`app/Views/admin/pengembalian/form.php`](../../app/Views/admin/pengembalian/form.php) | Form koreksi tanggal dan kondisi pengembalian terverifikasi. |
+| [`app/bootstrap.php`](../../../app/bootstrap.php) | Merakit `Pengembalian`, `Pengaturan`, `PengembalianService`, `Auth`, `Session`, `View`, dan controller. `PengembalianService` dibuat tanpa argumen. |
+| [`app/Models/Pengaturan.php`](../../../app/Models/Pengaturan.php) | Menyediakan `tarifDenda()` dari tabel `pengaturan`, kunci `tarif_denda`; nilai hilang atau tidak valid menjadi 0. Detail pengelolaan tarif ada di [11 — Pengaturan](11-pengaturan.md). |
+| [`app/Models/ActivityLog.php`](../../../app/Models/ActivityLog.php) | Menulis audit aplikasi. |
+| [`app/Services/Auth.php`](../../../app/Services/Auth.php) | Menyediakan identitas pengguna sesi. |
+| [`app/Core/Session.php`](../../../app/Core/Session.php) | Menyimpan flash message dan token CSRF. |
+| [`app/Core/View.php`](../../../app/Core/View.php) | Merender template dengan status HTTP. |
+| [`app/Models/Pengembalian.php`](../../../app/Models/Pengembalian.php) | Query, transaksi, row lock, mutasi pengembalian, mutasi stok, dan perhitungan hari terlambat. |
+| [`app/Services/PengembalianService.php`](../../../app/Services/PengembalianService.php) | Validasi tanggal dan kondisi, normalisasi filter, dan pembatasan panjang pencarian. |
+| [`database/schema.sql`](../../../database/schema.sql) | Tabel `pengembalian`, `peminjaman`, `alat`, dan `activity_logs`; unique `peminjaman_id`, check jumlah/denda, foreign key, dan enum kondisi. |
+| [`database/routines.sql`](../../../database/routines.sql) | Fungsi `fn_hitung_denda` dan trigger `trg_peminjaman_audit_update`. |
+| [`app/Views/peminjam/pengembalian/index.php`](../../../app/Views/peminjam/pengembalian/index.php) | Daftar pengembalian Peminjam dan tombol pengajuan. |
+| [`app/Views/petugas/pengembalian/index.php`](../../../app/Views/petugas/pengembalian/index.php) | Monitoring, filter status, pencarian, dan tautan verifikasi. |
+| [`app/Views/petugas/pengembalian/form.php`](../../../app/Views/petugas/pengembalian/form.php) | Form tanggal diterima, kondisi, ringkasan pinjaman, dan tarif denda saat ini. |
+| [`app/Views/admin/pengembalian/index.php`](../../../app/Views/admin/pengembalian/index.php) | Daftar dan filter data pengembalian Admin. |
+| [`app/Views/admin/pengembalian/form.php`](../../../app/Views/admin/pengembalian/form.php) | Form koreksi tanggal dan kondisi pengembalian terverifikasi. |
 
 ### Fungsi denda dan trigger
 
-[`fn_hitung_denda`](../../database/routines.sql) adalah fungsi SQL `DETERMINISTIC` dengan empat parameter: tanggal jatuh tempo, tanggal kembali, jumlah, dan tarif. Fungsi mengembalikan `DECIMAL(12,2)`. Nilainya:
+[`fn_hitung_denda`](../../../database/routines.sql) adalah fungsi SQL `DETERMINISTIC` dengan empat parameter: tanggal jatuh tempo, tanggal kembali, jumlah, dan tarif. Fungsi mengembalikan `DECIMAL(12,2)`. Nilainya:
 
 ```text
 GREATEST(0, DATEDIFF(tanggal_kembali, tanggal_jatuh_tempo))
@@ -143,7 +143,7 @@ Trigger `trg_peminjaman_audit_update` dimiliki oleh database dan berjalan `AFTER
 
 ## 9. Inventaris method
 
-### [`app/Controllers/PengembalianController.php`](../../app/Controllers/PengembalianController.php)
+### [`app/Controllers/PengembalianController.php`](../../../app/Controllers/PengembalianController.php)
 
 | Method | Input | Proses | Output |
 |---|---|---|---|
@@ -163,7 +163,7 @@ Trigger `trg_peminjaman_audit_update` dimiliki oleh database dan berjalan `AFTER
 | `abort(int $status, string $title, string $message): void` (private) | Status, judul, pesan | Memilih tautan kembali sesuai role, mengirim status dan HTML error. | Response error. |
 | `render(string $template, array $data, int $status = 200): void` (private) | Template, data, status | Mengambil flash, menambahkan data sesi, merender view. | Response HTML. |
 
-### [`app/Controllers/AdminPengembalianController.php`](../../app/Controllers/AdminPengembalianController.php)
+### [`app/Controllers/AdminPengembalianController.php`](../../../app/Controllers/AdminPengembalianController.php)
 
 | Method | Input | Proses | Output |
 |---|---|---|---|
@@ -181,7 +181,7 @@ Trigger `trg_peminjaman_audit_update` dimiliki oleh database dan berjalan `AFTER
 | `abort(int $status, string $title, string $message): void` (private) | Status, judul, pesan | Mengirim status dan HTML error dengan tautan kembali. | Response error. |
 | `render(string $template, array $data, int $status = 200): void` (private) | Template, data, status | Mengambil flash, menambahkan data sesi, merender view. | Response HTML. |
 
-### [`app/Models/Pengembalian.php`](../../app/Models/Pengembalian.php)
+### [`app/Models/Pengembalian.php`](../../../app/Models/Pengembalian.php)
 
 | Method | Input | Proses | Output |
 |---|---|---|---|
@@ -200,7 +200,7 @@ Trigger `trg_peminjaman_audit_update` dimiliki oleh database dan berjalan `AFTER
 | `restoredStock(string $kondisi, int $jumlah): int` (private, static) | Kondisi dan jumlah | Mengembalikan `max(0, jumlah)` hanya untuk `baik`; kondisi lain 0. | Jumlah stok yang dipulihkan. |
 | `isDate(string $value): bool` (private, static) | String tanggal | Regex dan round-trip `DateTimeImmutable` dengan format `!Y-m-d`. | `true`/`false`. |
 
-### [`app/Services/PengembalianService.php`](../../app/Services/PengembalianService.php)
+### [`app/Services/PengembalianService.php`](../../../app/Services/PengembalianService.php)
 
 | Method | Input | Proses | Output |
 |---|---|---|---|
@@ -217,10 +217,10 @@ Belum ada pengujian yang dijalankan untuk dokumen ini. Tabel hanya memetakan ske
 
 | Berkas pengujian | Cakupan yang terlihat dari isi berkas |
 |---|---|
-| [`tests/http_returns_test.php`](../../tests/http_returns_test.php) | Halaman peminjam, monitoring/filter/pencarian, form verifikasi, pembatasan role dan CSRF, kepemilikan pengajuan, pengajuan tanpa perubahan stok, duplikat, validasi tanggal/kondisi, verifikasi kondisi baik/rusak/hilang, denda terlambat, snapshot denda terhadap perubahan tarif, koreksi stok Admin, rollback stok, dan verifikasi bersamaan. |
-| [`tests/http_backoffice_test.php`](../../tests/http_backoffice_test.php) | Daftar/filter Admin, penolakan edit pengembalian belum terverifikasi, penolakan hapus pengembalian terverifikasi, koreksi kondisi/tanggal, perhitungan ulang hari terlambat, penolakan tanggal masa depan, hapus pengajuan belum terverifikasi, pengembalian status ke `approved`, dan audit hapus. |
-| [`tests/database/schema_test.php`](../../tests/database/schema_test.php) | Unique `pengembalian.peminjaman_id`, hasil `fn_hitung_denda`, dan trigger audit status. |
-| [`tests/http_loans_test.php`](../../tests/http_loans_test.php) | Dasar peminjaman dan persetujuan yang menjadi prasyarat pengembalian; bukan pengujian utama modul pengembalian. |
+| [`tests/http_returns_test.php`](../../../tests/http_returns_test.php) | Halaman peminjam, monitoring/filter/pencarian, form verifikasi, pembatasan role dan CSRF, kepemilikan pengajuan, pengajuan tanpa perubahan stok, duplikat, validasi tanggal/kondisi, verifikasi kondisi baik/rusak/hilang, denda terlambat, snapshot denda terhadap perubahan tarif, koreksi stok Admin, rollback stok, dan verifikasi bersamaan. |
+| [`tests/http_backoffice_test.php`](../../../tests/http_backoffice_test.php) | Daftar/filter Admin, penolakan edit pengembalian belum terverifikasi, penolakan hapus pengembalian terverifikasi, koreksi kondisi/tanggal, perhitungan ulang hari terlambat, penolakan tanggal masa depan, hapus pengajuan belum terverifikasi, pengembalian status ke `approved`, dan audit hapus. |
+| [`tests/database/schema_test.php`](../../../tests/database/schema_test.php) | Unique `pengembalian.peminjaman_id`, hasil `fn_hitung_denda`, dan trigger audit status. |
+| [`tests/http_loans_test.php`](../../../tests/http_loans_test.php) | Dasar peminjaman dan persetujuan yang menjadi prasyarat pengembalian; bukan pengujian utama modul pengembalian. |
 
 ## 11. Catatan dan risiko
 
@@ -229,7 +229,7 @@ Belum ada pengujian yang dijalankan untuk dokumen ini. Tabel hanya memetakan ske
 - Pengembalian tidak mendukung jumlah parsial. `jumlah` selalu disalin dari baris peminjaman saat pengajuan dan diverifikasi ulang dari baris yang dikunci.
 - `rusak_ringan`, `rusak_berat`, dan `hilang` semuanya memulihkan 0 unit. Perpindahan antara kondisi-kondisi tersebut melalui koreksi Admin menghasilkan delta stok 0.
 - Denda baris lama tidak berubah saat tarif diubah. Koreksi Admin hanya menghitung ulang denda bila tanggal diterima berubah, memakai tarif yang berlaku saat koreksi; koreksi kondisi saja mempertahankan denda historis.
-- Verifikasi dan koreksi Admin membutuhkan `fn_hitung_denda` pada database. Bila [`database/routines.sql`](../../database/routines.sql) belum diimpor, pemanggilan fungsi gagal dan request berakhir sebagai error server.
+- Verifikasi dan koreksi Admin membutuhkan `fn_hitung_denda` pada database. Bila [`database/routines.sql`](../../../database/routines.sql) belum diimpor, pemanggilan fungsi gagal dan request berakhir sebagai error server.
 - `lateDays()` di PHP dan `fn_hitung_denda()` di database menghitung keterlambatan secara terpisah. Keduanya harus tetap memakai basis tanggal yang sama; perubahan definisi salah satunya dapat membuat `hari_terlambat` dan `denda` tidak konsisten.
 - Guard stok mencegah `stok_tersedia` melewati `stok_total`, tetapi tidak mengubah `stok_total`. Alat rusak atau hilang tetap tercatat sebagai selisih stok sampai ditangani melalui modul alat.
 - Filter Admin `pending` berarti pengembalian belum diterima, bukan peminjaman berstatus `pending`.

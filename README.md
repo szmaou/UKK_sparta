@@ -1,7 +1,7 @@
 # SPARTA
 
 Sistem Peminjaman Barang & Alat untuk Admin, Petugas, dan Peminjam.
-Baseline kebutuhan: [`docs/PRD-SPARTA.md`](docs/PRD-SPARTA.md).
+Baseline kebutuhan: [`docs/produk/PRD-SPARTA.md`](docs/produk/PRD-SPARTA.md).
 
 ## Status implementasi
 

@@ -45,4 +45,4 @@ HTTP 403 yang sengaja dipicu pada pengujian privilege dapat muncul sebagai resou
 
 Kendala login akibat skema lama telah teratasi. Login tiga role, akses halaman, pembatasan role, dan pengalihan setelah logout berfungsi pada database `.env` setelah migrasi. Pengukuran dashboard mobile/tablet tidak menemukan overflow horizontal pada ukuran yang diuji.
 
-Hasil ini tidak menggantikan uji visual lengkap semua halaman atau audit aksesibilitas. Klik backdrop drawer belum terverifikasi. Alur transaksi tidak dijalankan pada database `.env` sesuai batas persetujuan; hasil transaksi pada database disposable tetap tercatat terpisah di `docs/HASIL-UJI-COBA.md`. Runtime Docker/Nginx belum diuji.
+Hasil ini tidak menggantikan uji visual lengkap semua halaman atau audit aksesibilitas. Klik backdrop drawer belum terverifikasi. Alur transaksi tidak dijalankan pada database `.env` sesuai batas persetujuan; hasil transaksi pada database disposable tetap tercatat terpisah di `docs/pengujian/HASIL-UJI-COBA.md`. Runtime Docker/Nginx belum diuji.

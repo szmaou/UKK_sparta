@@ -16,7 +16,7 @@ Requirement terkait: FR-11 (mencetak laporan).
 | `/petugas/laporan/cetak` | GET | Petugas | Dokumen HTML mandiri untuk dicetak atau disimpan PDF |
 
 Kedua route privat dan dibatasi role `petugas` melalui metadata
-[`app/routes.php`](../../app/routes.php). Admin dan peminjam mendapat `403` dari
+[`app/routes.php`](../../../app/routes.php). Admin dan peminjam mendapat `403` dari
 kernel. Pengguna tanpa session diarahkan ke `/login`. Tidak ada route `POST` pada
 modul ini.
 
@@ -24,8 +24,8 @@ modul ini.
 
 | Komponen | Peran |
 |---|---|
-| [`LaporanController`](../../app/Controllers/LaporanController.php) | Membaca query string, memanggil model, memilih view |
-| [`Laporan`](../../app/Models/Laporan.php) | Validasi tanggal/status, query rekap, ringkasan, batas baris |
+| [`LaporanController`](../../../app/Controllers/LaporanController.php) | Membaca query string, memanggil model, memilih view |
+| [`Laporan`](../../../app/Models/Laporan.php) | Validasi tanggal/status, query rekap, ringkasan, batas baris |
 | `App\Services\Auth` | Menyediakan user untuk data layout |
 | `App\Core\Session` | Token CSRF dan flash message |
 | `App\Core\View` | Rendering halaman laporan |
@@ -33,7 +33,7 @@ modul ini.
 | `app/Views/petugas/laporan/cetak.php` | Halaman cetak mandiri tanpa layout aplikasi |
 
 Wiring: `new LaporanController($auth, $session, $view, new Laporan($container['db']))`
-di [`app/bootstrap.php`](../../app/bootstrap.php).
+di [`app/bootstrap.php`](../../../app/bootstrap.php).
 
 ## Proses
 
@@ -55,7 +55,7 @@ kosong:
 - `status` → string kosong (semua status).
 
 Zona waktu proses adalah `Asia/Jakarta`, ditetapkan di
-[`app/bootstrap.php`](../../app/bootstrap.php).
+[`app/bootstrap.php`](../../../app/bootstrap.php).
 
 ### 2. Halaman cetak — `LaporanController::cetak()`
 
@@ -167,6 +167,6 @@ nilai yang tidak kosong.
   menghasilkan `from > to` setelah `to` dibatasi ke hari ini tanpa validasi ulang;
   query akan mengembalikan hasil kosong.
 - Test HTTP terkait ada di
-  [`tests/http_backoffice_test.php`](../../tests/http_backoffice_test.php), termasuk
+  [`tests/http_backoffice_test.php`](../../../tests/http_backoffice_test.php), termasuk
   status `422` untuk tanggal/status tidak valid dan pemeriksaan halaman cetak.
   Dokumen ini tidak menyatakan test sudah dijalankan.

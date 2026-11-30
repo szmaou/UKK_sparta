@@ -13,25 +13,25 @@ Endpoint dijelaskan pada dokumen modulnya masing-masing.
 
 | Path | Fungsi |
 |---|---|
-| [`database/schema.sql`](../../database/schema.sql) | Schema lengkap untuk instalasi baru |
-| [`database/migrations/`](../../database/migrations/) | Perubahan untuk database yang sudah ada |
-| [`database/routines.sql`](../../database/routines.sql) | Function, procedure, dan trigger |
-| [`database/seeders/seed.php`](../../database/seeders/seed.php) | Seeder CLI untuk instalasi lokal |
-| [`database/seeders/seed.sql`](../../database/seeders/seed.sql) | Seed untuk inisialisasi container MariaDB |
-| [`config/database.php`](../../config/database.php) | Loader `.env` dan kontrak koneksi |
-| [`bootstrap/app.php`](../../bootstrap/app.php) | Pembuatan PDO dari kontrak koneksi |
-| [`app/bootstrap.php`](../../app/bootstrap.php) | Container aplikasi, service, controller, route |
-| [`app/autoload.php`](../../app/autoload.php) | Autoloader tanpa Composer |
-| [`app/routes.php`](../../app/routes.php) | Tabel route aktual |
-| [`public/index.php`](../../public/index.php) | Front controller web |
-| [`public/router.php`](../../public/router.php) | Router untuk PHP built-in server |
-| [`Dockerfile`](../../Dockerfile) | Image nginx + PHP-FPM |
-| [`docker-compose.yml`](../../docker-compose.yml) | Service aplikasi dan MariaDB |
-| [`docker/entrypoint.sh`](../../docker/entrypoint.sh) | Entrypoint container aplikasi |
-| [`docker/nginx/default.conf`](../../docker/nginx/default.conf) | Konfigurasi nginx |
-| [`docker/php/php.ini`](../../docker/php/php.ini) | Konfigurasi PHP runtime |
-| [`docker/php/www.conf`](../../docker/php/www.conf) | Konfigurasi PHP-FPM |
-| [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) | Urutan pemeriksaan CI |
+| [`database/schema.sql`](../../../database/schema.sql) | Schema lengkap untuk instalasi baru |
+| [`database/migrations/`](../../../database/migrations/) | Perubahan untuk database yang sudah ada |
+| [`database/routines.sql`](../../../database/routines.sql) | Function, procedure, dan trigger |
+| [`database/seeders/seed.php`](../../../database/seeders/seed.php) | Seeder CLI untuk instalasi lokal |
+| [`database/seeders/seed.sql`](../../../database/seeders/seed.sql) | Seed untuk inisialisasi container MariaDB |
+| [`config/database.php`](../../../config/database.php) | Loader `.env` dan kontrak koneksi |
+| [`bootstrap/app.php`](../../../bootstrap/app.php) | Pembuatan PDO dari kontrak koneksi |
+| [`app/bootstrap.php`](../../../app/bootstrap.php) | Container aplikasi, service, controller, route |
+| [`app/autoload.php`](../../../app/autoload.php) | Autoloader tanpa Composer |
+| [`app/routes.php`](../../../app/routes.php) | Tabel route aktual |
+| [`public/index.php`](../../../public/index.php) | Front controller web |
+| [`public/router.php`](../../../public/router.php) | Router untuk PHP built-in server |
+| [`Dockerfile`](../../../Dockerfile) | Image nginx + PHP-FPM |
+| [`docker-compose.yml`](../../../docker-compose.yml) | Service aplikasi dan MariaDB |
+| [`docker/entrypoint.sh`](../../../docker/entrypoint.sh) | Entrypoint container aplikasi |
+| [`docker/nginx/default.conf`](../../../docker/nginx/default.conf) | Konfigurasi nginx |
+| [`docker/php/php.ini`](../../../docker/php/php.ini) | Konfigurasi PHP runtime |
+| [`docker/php/www.conf`](../../../docker/php/www.conf) | Konfigurasi PHP-FPM |
+| [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) | Urutan pemeriksaan CI |
 
 Tidak ada Composer. `app/autoload.php` memetakan namespace `App\Foo\Bar` ke
 `app/Foo/Bar.php` dan memuat `app/helpers.php`.
@@ -163,9 +163,9 @@ disimpulkan dari repository; periksa database target sebelum menjalankan.
 
 | File | Perubahan | Sifat |
 |---|---|---|
-| [`001_add_alat_foto.sql`](../../database/migrations/001_add_alat_foto.sql) | `ALTER TABLE alat ADD COLUMN foto VARCHAR(255) NULL AFTER deskripsi` | Satu kali; `ADD COLUMN` akan gagal bila kolom sudah ada |
-| [`002_add_pengaturan.sql`](../../database/migrations/002_add_pengaturan.sql) | `CREATE TABLE IF NOT EXISTS pengaturan`; seed `tarif_denda = '0'` bila belum ada | Dapat dijalankan ulang; nilai yang sudah ada tidak ditimpa |
-| [`003_add_login_attempts.sql`](../../database/migrations/003_add_login_attempts.sql) | `CREATE TABLE IF NOT EXISTS login_attempts` | Dapat dijalankan ulang |
+| [`001_add_alat_foto.sql`](../../../database/migrations/001_add_alat_foto.sql) | `ALTER TABLE alat ADD COLUMN foto VARCHAR(255) NULL AFTER deskripsi` | Satu kali; `ADD COLUMN` akan gagal bila kolom sudah ada |
+| [`002_add_pengaturan.sql`](../../../database/migrations/002_add_pengaturan.sql) | `CREATE TABLE IF NOT EXISTS pengaturan`; seed `tarif_denda = '0'` bila belum ada | Dapat dijalankan ulang; nilai yang sudah ada tidak ditimpa |
+| [`003_add_login_attempts.sql`](../../../database/migrations/003_add_login_attempts.sql) | `CREATE TABLE IF NOT EXISTS login_attempts` | Dapat dijalankan ulang |
 
 `database/schema.sql` sudah memuat struktur hasil ketiga migrasi: kolom `foto`,
 tabel `pengaturan`, dan tabel `login_attempts`. Instalasi baru tidak perlu
@@ -411,15 +411,15 @@ Dokumen ini tidak menyatakan test sudah dijalankan.
 
 | File | Cakupan yang diperiksa |
 |---|---|
-| [`tests/database_config_test.php`](../../tests/database_config_test.php) | Environment menang atas config, termasuk password kosong |
-| [`tests/security_test.php`](../../tests/security_test.php) | Router, session, CSRF, helper tanpa database |
-| [`tests/database/schema_test.php`](../../tests/database/schema_test.php) | Tabel/engine, enum, foreign key, check, unique, function, procedure, trigger, seeder idempoten |
-| [`tests/http_auth_test.php`](../../tests/http_auth_test.php) | Login/logout, session, RBAC dasar lewat HTTP |
-| [`tests/http_master_data_test.php`](../../tests/http_master_data_test.php) | CRUD kategori dan alat, audit terkait |
-| [`tests/http_users_test.php`](../../tests/http_users_test.php) | CRUD/penonaktifan pengguna dan proteksi Admin |
-| [`tests/http_loans_test.php`](../../tests/http_loans_test.php) | Katalog, pengajuan, approval, audit status |
-| [`tests/http_returns_test.php`](../../tests/http_returns_test.php) | Pengajuan/verifikasi pengembalian, stok, denda |
-| [`tests/http_backoffice_test.php`](../../tests/http_backoffice_test.php) | Koreksi transaksi Admin, audit, laporan, pengaturan |
+| [`tests/database_config_test.php`](../../../tests/database_config_test.php) | Environment menang atas config, termasuk password kosong |
+| [`tests/security_test.php`](../../../tests/security_test.php) | Router, session, CSRF, helper tanpa database |
+| [`tests/database/schema_test.php`](../../../tests/database/schema_test.php) | Tabel/engine, enum, foreign key, check, unique, function, procedure, trigger, seeder idempoten |
+| [`tests/http_auth_test.php`](../../../tests/http_auth_test.php) | Login/logout, session, RBAC dasar lewat HTTP |
+| [`tests/http_master_data_test.php`](../../../tests/http_master_data_test.php) | CRUD kategori dan alat, audit terkait |
+| [`tests/http_users_test.php`](../../../tests/http_users_test.php) | CRUD/penonaktifan pengguna dan proteksi Admin |
+| [`tests/http_loans_test.php`](../../../tests/http_loans_test.php) | Katalog, pengajuan, approval, audit status |
+| [`tests/http_returns_test.php`](../../../tests/http_returns_test.php) | Pengajuan/verifikasi pengembalian, stok, denda |
+| [`tests/http_backoffice_test.php`](../../../tests/http_backoffice_test.php) | Koreksi transaksi Admin, audit, laporan, pengaturan |
 
 Test HTTP membuat server PHP sementara sendiri, membutuhkan ekstensi `curl`, dan
 menolak database non-disposable kecuali `SPARTA_ALLOW_NONDISPOSABLE_DB=1`. Fixture

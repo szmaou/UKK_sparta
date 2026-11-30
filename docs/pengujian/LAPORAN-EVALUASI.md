@@ -21,7 +21,7 @@ Tanggal evaluasi: 2026-11-28 (pembaruan dokumen).
 | Item | Dampak | Rencana |
 |---|---|---|
 | Lockout berbasis username dapat disalahgunakan untuk lock akun valid | Ketersediaan akun 15 menit | Pertahankan window pendek; evaluasi captcha/rate-limit IP di reverse proxy jika produksi. |
-| Dokumen Word (`Analisis kebutuhan.docx`, `Dokumentasi.docx`) bisa tertinggal dari kode | Ketidaksesuaian bukti UKK | Sinkronkan saat fitur berubah; gunakan `docs/modules/*.md` sebagai sumber teknis. |
+| Dokumen Word (`Analisis kebutuhan.docx`, `Dokumentasi.docx`) bisa tertinggal dari kode | Ketidaksesuaian bukti UKK | Sinkronkan saat fitur berubah; gunakan `docs/teknis/modules/*.md` sebagai sumber teknis. |
 | Tidak ada matrix PHP 8.2 di CI | Kompatibilitas 8.2 tidak diuji otomatis | Ditangani terpisah jika diperlukan; runtime produksi/CI saat ini dipin ke PHP 8.5.x patched. |
 
 ## Rencana pengembangan berikutnya

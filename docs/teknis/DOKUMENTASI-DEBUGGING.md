@@ -18,5 +18,5 @@ Catatan bug yang ditemukan saat audit/pengujian, akar masalah, perbaikan, dan ve
 | ID | Status | Catatan |
 |---|---|---|
 | RSK-001 | Diterima | Lockout per akun dapat dipakai DoS 15 menit jika username diketahui; mitigasi: window pendek, pesan generik. |
-| RSK-002 | Terbuka | `docs/Dokumentasi.docx` perlu disinkronkan manual saat fitur berubah. |
+| RSK-002 | Terbuka | `docs/arsip/Dokumentasi.docx` perlu disinkronkan manual saat fitur berubah. |
 | RSK-003 | Terbuka | Kredensial demo hanya untuk lokal/UKK; jangan dipakai produksi. |

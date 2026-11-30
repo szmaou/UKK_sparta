@@ -27,7 +27,7 @@ Dokumen ini menjelaskan inti aplikasi yang dipakai semua modul: front controller
 
 ## 3. Rute dan proteksi
 
-Route didefinisikan di [`app/routes.php`](../../app/routes.php). Route privat adalah default; hanya route yang diberi `public: true` yang melewati pemeriksaan login.
+Route didefinisikan di [`app/routes.php`](../../../app/routes.php). Route privat adalah default; hanya route yang diberi `public: true` yang melewati pemeriksaan login.
 
 | Rute | Metode | Handler | Proteksi |
 |---|---|---|---|
@@ -47,9 +47,9 @@ Route modul dijelaskan lebih rinci di [02 — Autentikasi](02-autentikasi.md), [
 - PHP 8.2+ dengan ekstensi sesi, PDO MySQL, `fileinfo`, dan `mbstring`.
 - MariaDB/MySQL melalui PDO.
 - `$_SERVER`, `$_SESSION`, `$_POST`, `$_FILES`, dan `header()` bawaan PHP.
-- [`bootstrap/app.php`](../../bootstrap/app.php) untuk koneksi PDO.
-- [`config/database.php`](../../config/database.php) untuk konfigurasi koneksi.
-- [`docker/nginx/default.conf`](../../docker/nginx/default.conf) dan [`public/router.php`](../../public/router.php) untuk batas penyajian berkas.
+- [`bootstrap/app.php`](../../../bootstrap/app.php) untuk koneksi PDO.
+- [`config/database.php`](../../../config/database.php) untuk konfigurasi koneksi.
+- [`docker/nginx/default.conf`](../../../docker/nginx/default.conf) dan [`public/router.php`](../../../public/router.php) untuk batas penyajian berkas.
 
 ## 5. Alur proses
 
@@ -80,7 +80,7 @@ Catatan: pengecekan role dilakukan sebelum pengecekan CSRF. Request `POST` publi
 
 ## 7. Inventaris method dan fungsi
 
-### [`app/Core/App.php`](../../app/Core/App.php)
+### [`app/Core/App.php`](../../../app/Core/App.php)
 
 | Method | Input | Output | Perilaku aktual |
 |---|---|---|---|
@@ -88,7 +88,7 @@ Catatan: pengecekan role dilakukan sebelum pengecekan CSRF. Request `POST` publi
 | `run(): void` | Tidak ada; membaca superglobal | Response HTTP | Menjalankan sesi, header, pencocokan route, auth, role, CSRF, handler, dan penanganan exception. |
 | `sendSecurityHeaders(): void` (private) | Tidak ada | Header HTTP | Mengirim empat header keamanan bila header belum terkirim. |
 
-### [`app/Core/Router.php`](../../app/Core/Router.php)
+### [`app/Core/Router.php`](../../../app/Core/Router.php)
 
 | Method | Input | Output | Perilaku aktual |
 |---|---|---|---|
@@ -101,7 +101,7 @@ Catatan: pengecekan role dilakukan sebelum pengecekan CSRF. Request `POST` publi
 
 Closure internal `preg_replace_callback` pada `add()` mengumpulkan nama parameter; bukan method publik.
 
-### [`app/Core/Session.php`](../../app/Core/Session.php)
+### [`app/Core/Session.php`](../../../app/Core/Session.php)
 
 | Method | Input | Output | Perilaku aktual |
 |---|---|---|---|
@@ -117,14 +117,14 @@ Closure internal `preg_replace_callback` pada `add()` mengumpulkan nama paramete
 
 Konstanta: `NAME = 'SPARTASESS'`, `CSRF_KEY = '_csrf'`.
 
-### [`app/Core/View.php`](../../app/Core/View.php)
+### [`app/Core/View.php`](../../../app/Core/View.php)
 
 | Method | Input | Output | Perilaku aktual |
 |---|---|---|---|
 | `__construct(string $directory)` | Direktori view | Objek `View` | Menyimpan direktori template. |
 | `render(string $template, array $data = [], int $status = 200): void` | Nama template, data, status | Response HTML | Menetapkan status, menggabungkan kontrak default (`user`, `csrfToken`, `error`, `oldUsername`, `role`), `extract(..., EXTR_SKIP)`, lalu `require` template. |
 
-### [`app/helpers.php`](../../app/helpers.php)
+### [`app/helpers.php`](../../../app/helpers.php)
 
 | Fungsi | Input | Output | Perilaku aktual |
 |---|---|---|---|
@@ -133,7 +133,7 @@ Konstanta: `NAME = 'SPARTASESS'`, `CSRF_KEY = '_csrf'`.
 | `dashboard_path(string $role): string` | Nama role | Path dashboard | Role `admin`, `petugas`, `peminjam` dipakai langsung; nilai lain menjadi `/peminjam/dashboard`. |
 | `redirect(string $to): never` | URL tujuan | Tidak kembali | Mengirim `Location` dengan status 302 lalu `exit`. |
 
-### [`app/Controllers/ErrorController.php`](../../app/Controllers/ErrorController.php)
+### [`app/Controllers/ErrorController.php`](../../../app/Controllers/ErrorController.php)
 
 | Method | Input | Output | Perilaku aktual |
 |---|---|---|---|
@@ -147,12 +147,12 @@ Konstanta: `NAME = 'SPARTASESS'`, `CSRF_KEY = '_csrf'`.
 
 | Berkas | Input | Output | Perilaku aktual |
 |---|---|---|---|
-| [`app/autoload.php`](../../app/autoload.php) | Nama kelas | Berkas kelas dimuat | Mendaftarkan `spl_autoload_register`; `App\Foo\Bar` dipetakan ke `app/Foo/Bar.php`; selalu memuat `app/helpers.php`. |
-| [`app/bootstrap.php`](../../app/bootstrap.php) | Tidak ada | Array container dan router | Menetapkan zona waktu `Asia/Jakarta`, memuat `bootstrap/app.php`, merakit PDO, model, service, controller, dan route secara manual. |
-| [`bootstrap/app.php`](../../bootstrap/app.php) | Konfigurasi database | `['db' => PDO]` | Membuat PDO dengan `ERRMODE_EXCEPTION`, fetch asosiatif, dan `EMULATE_PREPARES = false`. |
-| [`config/database.php`](../../config/database.php) | Environment dan file konfigurasi lokal | DSN, username, password | Mengisi `DB_*` yang belum ada dari `.env`; environment nyata menang. Lalu membaca `config/database.local.php` bila ada. Tidak menampilkan nilai rahasia. |
-| [`public/index.php`](../../public/index.php) | Request | Response | Satu-satunya entrypoint web; menangkap kegagalan boot dan merender 500. |
-| [`public/router.php`](../../public/router.php) | Request untuk PHP built-in server | Berkas statis atau front controller | Menolak NUL, traversal, dan dotfile; hanya menyajikan ekstensi `css`, `js`, `json`, `svg`, `png`, `jpg`, `jpeg`, `webp`, `ico`, `woff`, dan `woff2`. |
+| [`app/autoload.php`](../../../app/autoload.php) | Nama kelas | Berkas kelas dimuat | Mendaftarkan `spl_autoload_register`; `App\Foo\Bar` dipetakan ke `app/Foo/Bar.php`; selalu memuat `app/helpers.php`. |
+| [`app/bootstrap.php`](../../../app/bootstrap.php) | Tidak ada | Array container dan router | Menetapkan zona waktu `Asia/Jakarta`, memuat `bootstrap/app.php`, merakit PDO, model, service, controller, dan route secara manual. |
+| [`bootstrap/app.php`](../../../bootstrap/app.php) | Konfigurasi database | `['db' => PDO]` | Membuat PDO dengan `ERRMODE_EXCEPTION`, fetch asosiatif, dan `EMULATE_PREPARES = false`. |
+| [`config/database.php`](../../../config/database.php) | Environment dan file konfigurasi lokal | DSN, username, password | Mengisi `DB_*` yang belum ada dari `.env`; environment nyata menang. Lalu membaca `config/database.local.php` bila ada. Tidak menampilkan nilai rahasia. |
+| [`public/index.php`](../../../public/index.php) | Request | Response | Satu-satunya entrypoint web; menangkap kegagalan boot dan merender 500. |
+| [`public/router.php`](../../../public/router.php) | Request untuk PHP built-in server | Berkas statis atau front controller | Menolak NUL, traversal, dan dotfile; hanya menyajikan ekstensi `css`, `js`, `json`, `svg`, `png`, `jpg`, `jpeg`, `webp`, `ico`, `woff`, dan `woff2`. |
 
 Perilaku `config/database.php` secara rinci: file `.env` dibaca baris per baris; baris kosong, komentar, dan baris tanpa `=` dilewati; key harus cocok `^[A-Za-z_][A-Za-z0-9_]*$`; key yang sudah ada di environment tidak ditimpa; nilai yang diapit tanda kutip tunggal atau ganda dilepas. Setelah itu `config/database.local.php` dipakai sebagai fallback. `bootstrap/app.php` selalu membaca hasil konfigurasi ini saat membuat PDO.
 
@@ -172,10 +172,10 @@ Belum ada pengujian yang dijalankan untuk dokumen ini.
 
 | Berkas pengujian | Cakupan yang terlihat dari isi berkas |
 |---|---|
-| [`tests/security_test.php`](../../tests/security_test.php) | Pencocokan router, normalisasi path, parameter, route publik/privat, helper `e`, `icon`, `dashboard_path`, cookie sesi, CSRF, regenerasi sesi, HTTPS, dummy hash bcrypt, keberadaan view. |
-| [`tests/database_config_test.php`](../../tests/database_config_test.php) | Prioritas environment pada konfigurasi database dan kontrak bootstrap PDO. |
-| [`tests/database/schema_test.php`](../../tests/database/schema_test.php) | Koneksi PDO, tabel InnoDB, enum role, foreign key, unique constraint, check stok, fungsi denda, trigger audit, dan seed. |
-| [`tests/http_auth_test.php`](../../tests/http_auth_test.php) | Redirect login, CSRF, cookie, login per role, dan pembatasan dashboard. |
+| [`tests/security_test.php`](../../../tests/security_test.php) | Pencocokan router, normalisasi path, parameter, route publik/privat, helper `e`, `icon`, `dashboard_path`, cookie sesi, CSRF, regenerasi sesi, HTTPS, dummy hash bcrypt, keberadaan view. |
+| [`tests/database_config_test.php`](../../../tests/database_config_test.php) | Prioritas environment pada konfigurasi database dan kontrak bootstrap PDO. |
+| [`tests/database/schema_test.php`](../../../tests/database/schema_test.php) | Koneksi PDO, tabel InnoDB, enum role, foreign key, unique constraint, check stok, fungsi denda, trigger audit, dan seed. |
+| [`tests/http_auth_test.php`](../../../tests/http_auth_test.php) | Redirect login, CSRF, cookie, login per role, dan pembatasan dashboard. |
 
 ## 10. Catatan dan risiko
 

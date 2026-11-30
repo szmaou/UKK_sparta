@@ -21,7 +21,7 @@ mengatur tarif. PRD menetapkan denda opsional dengan tarif bawaan Rp0.
 | `/admin/pengaturan` | POST | Admin | Simpan tarif, lalu redirect |
 
 Route privat dengan role `admin` di
-[`app/routes.php`](../../app/routes.php). `POST` wajib menyertakan token `_token`;
+[`app/routes.php`](../../../app/routes.php). `POST` wajib menyertakan token `_token`;
 pemeriksaan CSRF dilakukan terpusat sebelum controller. Role lain mendapat `403`,
 pengguna tanpa session diarahkan ke `/login`, dan token salah/tidak ada mendapat
 `403`. Tidak ada route hapus atau reset tarif.
@@ -30,16 +30,16 @@ pengguna tanpa session diarahkan ke `/login`, dan token salah/tidak ada mendapat
 
 | Komponen | Peran |
 |---|---|
-| [`PengaturanController`](../../app/Controllers/PengaturanController.php) | Menampilkan form dan memproses perubahan |
-| [`Pengaturan`](../../app/Models/Pengaturan.php) | Membaca, memvalidasi, dan menyimpan tarif |
-| [`ActivityLog`](../../app/Models/ActivityLog.php) | Mencatat perubahan beserta nilai lama/baru |
+| [`PengaturanController`](../../../app/Controllers/PengaturanController.php) | Menampilkan form dan memproses perubahan |
+| [`Pengaturan`](../../../app/Models/Pengaturan.php) | Membaca, memvalidasi, dan menyimpan tarif |
+| [`ActivityLog`](../../../app/Models/ActivityLog.php) | Mencatat perubahan beserta nilai lama/baru |
 | `App\Services\Auth`, `App\Core\Session`, `App\Core\View` | Identitas aktor, flash, token, rendering |
 | Tabel `pengaturan` | Penyimpanan `kunci`/`nilai` |
 | `fn_hitung_denda` | Menghitung denda memakai tarif yang sedang aktif |
 
 Wiring: `$pengaturan = new Pengaturan($container['db'], $logs)` dan
 `new PengaturanController($auth, $session, $view, $pengaturan)` di
-[`app/bootstrap.php`](../../app/bootstrap.php). Instance yang sama diberikan kepada
+[`app/bootstrap.php`](../../../app/bootstrap.php). Instance yang sama diberikan kepada
 `Pengembalian`, sehingga tarif yang dibaca saat verifikasi adalah nilai terbaru.
 
 ## Proses
@@ -133,6 +133,6 @@ otomatis oleh database.
   sampai Admin menyimpan nilai baru.
 - Perubahan tarif bukan transaksi moneter dan tidak memengaruhi denda yang sudah
   tercatat.
-- Test terkait ada di [`tests/http_backoffice_test.php`](../../tests/http_backoffice_test.php)
-  dan [`tests/database/schema_test.php`](../../tests/database/schema_test.php).
+- Test terkait ada di [`tests/http_backoffice_test.php`](../../../tests/http_backoffice_test.php)
+  dan [`tests/database/schema_test.php`](../../../tests/database/schema_test.php).
   Dokumen ini tidak menyatakan test sudah dijalankan.

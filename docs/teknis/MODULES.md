@@ -38,13 +38,13 @@ transaksi DB, dan hasil kegagalan dijelaskan pada modul yang menanganinya.
 
 ## Batasan dan sumber kebenaran
 
-- Requirement: [`PRD-SPARTA.md`](PRD-SPARTA.md).
-- Route aktual: [`app/routes.php`](../app/routes.php).
-- Wiring dependensi: [`app/bootstrap.php`](../app/bootstrap.php).
-- Struktur database: [`database/schema.sql`](../database/schema.sql), dilengkapi
-  [`database/migrations/`](../database/migrations/) untuk database yang sudah ada.
+- Requirement: [`PRD-SPARTA.md`](../produk/PRD-SPARTA.md).
+- Route aktual: [`app/routes.php`](../../app/routes.php).
+- Wiring dependensi: [`app/bootstrap.php`](../../app/bootstrap.php).
+- Struktur database: [`database/schema.sql`](../../database/schema.sql), dilengkapi
+  [`database/migrations/`](../../database/migrations/) untuk database yang sudah ada.
 - Fungsi SQL, stored procedure, dan trigger:
-  [`database/routines.sql`](../database/routines.sql).
+  [`database/routines.sql`](../../database/routines.sql).
 
 Nama tabel, field, method, dan route mengikuti kode, bukan rancangan yang belum
 tersedia. Referensi test menunjukkan lokasi skenario pemeriksaan, bukan bukti

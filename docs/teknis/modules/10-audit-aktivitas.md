@@ -16,7 +16,7 @@ aktor dan waktu).
 | `/admin/activity-logs` | GET | Admin | Daftar log terbaru dengan pencarian, filter aksi, dan pagination |
 
 Route privat dengan role `admin` di
-[`app/routes.php`](../../app/routes.php). Petugas, peminjam, dan pengguna tanpa
+[`app/routes.php`](../../../app/routes.php). Petugas, peminjam, dan pengguna tanpa
 session ditolak oleh kernel (`403` atau redirect login). Tidak ada route mutasi
 untuk modul ini.
 
@@ -24,15 +24,15 @@ untuk modul ini.
 
 | Komponen | Peran |
 |---|---|
-| [`ActivityLogController`](../../app/Controllers/ActivityLogController.php) | Membaca filter/pagination, merender daftar |
-| [`ActivityLog`](../../app/Models/ActivityLog.php) | Query daftar, daftar aksi, dan penulisan log |
-| [`database/routines.sql`](../../database/routines.sql) | Trigger audit perubahan status peminjaman |
+| [`ActivityLogController`](../../../app/Controllers/ActivityLogController.php) | Membaca filter/pagination, merender daftar |
+| [`ActivityLog`](../../../app/Models/ActivityLog.php) | Query daftar, daftar aksi, dan penulisan log |
+| [`database/routines.sql`](../../../database/routines.sql) | Trigger audit perubahan status peminjaman |
 | `App\Services\Auth`, `App\Core\Session`, `App\Core\View` | Identitas, flash, token, rendering |
 | Tabel `activity_logs` | Penyimpanan append-only |
 
 Wiring: `new ActivityLogController($auth, $session, $view, $logs)` dengan satu
 instance `ActivityLog` yang juga dipakai model lain di
-[`app/bootstrap.php`](../../app/bootstrap.php).
+[`app/bootstrap.php`](../../../app/bootstrap.php).
 
 ## Proses tampilan
 
@@ -106,7 +106,7 @@ menulis baris `status_change`. Ini menghindari dua baris audit untuk satu transi
 
 ## Trigger `trg_peminjaman_audit_update`
 
-Sumber: [`database/routines.sql`](../../database/routines.sql).
+Sumber: [`database/routines.sql`](../../../database/routines.sql).
 
 | Aspek | Uraian |
 |---|---|
@@ -146,6 +146,6 @@ request, sehingga nilai tidak menyeberang ke request lain.
 - Log lama tetap merujuk ID user. Karena akun dinonaktifkan dan tidak dihapus,
   nama pelaku masih dapat di-join; bila `user_id` null, UI menampilkan `Sistem`.
 - Halaman di luar jumlah halaman tidak dinormalkan kembali ke halaman terakhir.
-- Test terkait ada di [`tests/http_backoffice_test.php`](../../tests/http_backoffice_test.php)
-  dan [`tests/database/schema_test.php`](../../tests/database/schema_test.php).
+- Test terkait ada di [`tests/http_backoffice_test.php`](../../../tests/http_backoffice_test.php)
+  dan [`tests/database/schema_test.php`](../../../tests/database/schema_test.php).
   Dokumen ini tidak menyatakan test sudah dijalankan.

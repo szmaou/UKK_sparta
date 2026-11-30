@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Server-rendered PHP 8.2+ MVC over MariaDB. No Composer: `app/autoload.php` maps `App\Foo` → `app/Foo.php`. UI copy, comments in views, and docs are Indonesian. Specs: `docs/PRD-SPARTA.md` (requirements), `docs/DESIGN.md` (UI rules), `database/README.md` (DB). `.codegraph/` is indexed and gitignored; use `codegraph explore "<question>"` before grepping.
+Server-rendered PHP 8.2+ MVC over MariaDB. No Composer: `app/autoload.php` maps `App\Foo` → `app/Foo.php`. UI copy, comments in views, and docs are Indonesian. Specs: `docs/produk/PRD-SPARTA.md` (requirements), `docs/produk/DESIGN.md` (UI rules), `database/README.md` (DB). `.codegraph/` is indexed and gitignored; use `codegraph explore "<question>"` before grepping.
 
 ## Commands
 

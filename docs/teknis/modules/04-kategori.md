@@ -32,16 +32,16 @@ Dokumen ini menjelaskan master data kategori alat yang dikelola Admin. Kategori 
 | `/admin/kategori/{id}/edit` | POST | `KategoriController::update` | Role `admin` dan CSRF. |
 | `/admin/kategori/{id}/delete` | POST | `KategoriController::destroy` | Role `admin` dan CSRF. |
 
-Route didaftarkan oleh loop master data di [`app/routes.php`](../../app/routes.php). Proteksi terpusat ada di [`app/Core/App.php`](../../app/Core/App.php).
+Route didaftarkan oleh loop master data di [`app/routes.php`](../../../app/routes.php). Proteksi terpusat ada di [`app/Core/App.php`](../../../app/Core/App.php).
 
 ## 4. Dependensi
 
-- [`app/Controllers/KategoriController.php`](../../app/Controllers/KategoriController.php)
-- [`app/Models/Kategori.php`](../../app/Models/Kategori.php)
-- [`app/Models/ActivityLog.php`](../../app/Models/ActivityLog.php)
-- [`app/Services/Auth.php`](../../app/Services/Auth.php)
-- [`app/Core/Session.php`](../../app/Core/Session.php) dan [`app/Core/View.php`](../../app/Core/View.php)
-- Tabel `kategori` dan `alat` di [`database/schema.sql`](../../database/schema.sql)
+- [`app/Controllers/KategoriController.php`](../../../app/Controllers/KategoriController.php)
+- [`app/Models/Kategori.php`](../../../app/Models/Kategori.php)
+- [`app/Models/ActivityLog.php`](../../../app/Models/ActivityLog.php)
+- [`app/Services/Auth.php`](../../../app/Services/Auth.php)
+- [`app/Core/Session.php`](../../../app/Core/Session.php) dan [`app/Core/View.php`](../../../app/Core/View.php)
+- Tabel `kategori` dan `alat` di [`database/schema.sql`](../../../database/schema.sql)
 - `Kategori::PER_PAGE = 10`
 
 ## 5. Alur proses
@@ -79,7 +79,7 @@ Route didaftarkan oleh loop master data di [`app/routes.php`](../../app/routes.p
 
 ## 8. Inventaris method
 
-### [`app/Controllers/KategoriController.php`](../../app/Controllers/KategoriController.php)
+### [`app/Controllers/KategoriController.php`](../../../app/Controllers/KategoriController.php)
 
 | Method | Input | Output | Perilaku aktual |
 |---|---|---|---|
@@ -98,7 +98,7 @@ Route didaftarkan oleh loop master data di [`app/routes.php`](../../app/routes.p
 | `flash(string $key, string $message): void` (private) | Kunci dan pesan | Tidak ada | Menulis flash ke sesi. |
 | `render(string $template, array $data, int $status = 200): void` (private) | Template, data, status | HTML | Mengambil dan menghapus flash, lalu merender dengan kontrak view. |
 
-### [`app/Models/Kategori.php`](../../app/Models/Kategori.php)
+### [`app/Models/Kategori.php`](../../../app/Models/Kategori.php)
 
 | Method | Input | Output | Perilaku aktual |
 |---|---|---|---|
@@ -118,9 +118,9 @@ Belum ada pengujian yang dijalankan untuk dokumen ini.
 
 | Berkas pengujian | Cakupan yang terlihat dari isi berkas |
 |---|---|
-| [`tests/http_master_data_test.php`](../../tests/http_master_data_test.php) | Akses role, CSRF, daftar, pencarian, pagination, tambah/ubah/hapus kategori, validasi field, audit, flash sekali tampil, dan penolakan hapus kategori yang masih dipakai. |
-| [`tests/security_test.php`](../../tests/security_test.php) | Route privat dan pembatasan role Admin. |
-| [`tests/database/schema_test.php`](../../tests/database/schema_test.php) | Unique `kategori.nama` dan foreign key `fk_alat_kategori` dengan aturan restrict. |
+| [`tests/http_master_data_test.php`](../../../tests/http_master_data_test.php) | Akses role, CSRF, daftar, pencarian, pagination, tambah/ubah/hapus kategori, validasi field, audit, flash sekali tampil, dan penolakan hapus kategori yang masih dipakai. |
+| [`tests/security_test.php`](../../../tests/security_test.php) | Route privat dan pembatasan role Admin. |
+| [`tests/database/schema_test.php`](../../../tests/database/schema_test.php) | Unique `kategori.nama` dan foreign key `fk_alat_kategori` dengan aturan restrict. |
 
 ## 10. Catatan dan risiko
 

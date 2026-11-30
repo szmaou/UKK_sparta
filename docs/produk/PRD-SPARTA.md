@@ -367,14 +367,12 @@ sparta/
 │   ├── routines.sql
 │   └── sparta.sql
 ├── docs/
-│   ├── PRD.md
-│   ├── DESIGN.md
-│   ├── ERD.md
-│   ├── FLOWCHART.md
-│   ├── MODULES.md
-│   ├── DEBUGGING.md
-│   ├── TEST-CASES.md
-│   └── EVALUATION.md
+│   ├── laporan/          # laporan UKK, lampiran, dan template
+│   ├── produk/           # PRD, desain, deskripsi program
+│   ├── teknis/           # dokumentasi modul dan debugging
+│   ├── pengujian/        # hasil uji dan evaluasi
+│   ├── aset/             # ERD, flowchart, tangkapan layar
+│   └── arsip/            # dokumen sumber dan berkas tugas
 ├── public/
 │   ├── index.php
 │   ├── .htaccess
@@ -632,12 +630,12 @@ Checklist pengumpulan mengikuti halaman 4 SPK:
 
 - [x] Folder proyek aplikasi berisi kode program lengkap.
 - [x] Database dengan ekstensi `.sql` (`database/schema.sql`, `database/routines.sql`, `database/migrations/*.sql`, `database/seeders/seed.sql`).
-- [x] Dokumentasi ERD (`docs/erd.drawio.png`, disertakan di laporan/dokumentasi).
-- [x] Deskripsi program (`docs/DESKRIPSI-PROGRAM.md`).
-- [x] Dokumentasi fungsi/prosedur (dan method bila digunakan) (`docs/modules/*.md`, `docs/MODULES.md`).
-- [x] Dokumentasi debugging (`docs/DOKUMENTASI-DEBUGGING.md`).
-- [x] Dokumen pengujian beserta bukti hasil uji (`docs/HASIL-UJI-COBA.md`, `docs/HASIL-UJI-BROWSER.md`; screenshot browser dapat dilampirkan saat sesi pengambilan gambar).
-- [x] Laporan evaluasi singkat (`docs/LAPORAN-EVALUASI.md`; ringkasan juga di Bab IV laporan UKK).
+- [x] Dokumentasi ERD (`docs/aset/erd.drawio.png`, disertakan di laporan/dokumentasi).
+- [x] Deskripsi program (`docs/produk/DESKRIPSI-PROGRAM.md`).
+- [x] Dokumentasi fungsi/prosedur (dan method bila digunakan) (`docs/teknis/modules/*.md`, `docs/teknis/MODULES.md`).
+- [x] Dokumentasi debugging (`docs/teknis/DOKUMENTASI-DEBUGGING.md`).
+- [x] Dokumen pengujian beserta bukti hasil uji (`docs/pengujian/HASIL-UJI-COBA.md`, `docs/pengujian/HASIL-UJI-BROWSER.md`; screenshot browser dapat dilampirkan saat sesi pengambilan gambar).
+- [x] Laporan evaluasi singkat (`docs/pengujian/LAPORAN-EVALUASI.md`; ringkasan juga di Bab IV laporan UKK).
 
 **[Rancangan]** Untuk mempermudah pemeriksaan, sertakan `README.md` berisi requirement, instalasi, import SQL, cara menjalankan server, tiga akun demo, urutan pengujian dan referensi dokumentasi. Kata sandi akun demo hanya untuk lingkungan demo lokal, jangan dipublikasikan sebagai kredensial produksi.
 

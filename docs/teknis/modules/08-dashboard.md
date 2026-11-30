@@ -20,23 +20,23 @@ peran pada PRD. Dashboard tidak menambah wewenang lintas peran.
 | `/peminjam/dashboard` | GET | Peminjam | Ringkasan peminjaman milik sendiri |
 
 Semua route bersifat privat. Pemeriksaan autentikasi, role, dan header keamanan
-dilakukan terpusat di [`app/Core/App.php`](../../app/Core/App.php), bukan di
+dilakukan terpusat di [`app/Core/App.php`](../../../app/Core/App.php), bukan di
 controller. Pengguna tanpa session diarahkan ke `/login`; role yang tidak sesuai
 mendapat `403`; method selain `GET` pada path yang sama mendapat `405`.
-Route didefinisikan di [`app/routes.php`](../../app/routes.php).
+Route didefinisikan di [`app/routes.php`](../../../app/routes.php).
 
 ## Dependensi
 
 | Komponen | Peran |
 |---|---|
-| [`DashboardController`](../../app/Controllers/DashboardController.php) | Menerima request, memilih view, meneruskan role dan user ID |
-| [`Dashboard`](../../app/Models/Dashboard.php) | Menjalankan agregat SQL sesuai role |
+| [`DashboardController`](../../../app/Controllers/DashboardController.php) | Menerima request, memilih view, meneruskan role dan user ID |
+| [`Dashboard`](../../../app/Models/Dashboard.php) | Menjalankan agregat SQL sesuai role |
 | `App\Services\Auth` | Membaca identitas pengguna dari session |
 | `App\Core\Session` | Menyediakan token CSRF untuk layout |
 | `App\Core\View` | Merender `app/Views/dashboard.php` |
 | `dashboard_path()` | Memetakan role ke URL dashboard; role tidak dikenal jatuh ke area peminjam |
 
-Wiring dibuat manual di [`app/bootstrap.php`](../../app/bootstrap.php):
+Wiring dibuat manual di [`app/bootstrap.php`](../../../app/bootstrap.php):
 `new DashboardController($auth, $session, $view, new Dashboard($container['db']))`.
 
 ## Proses
@@ -132,6 +132,6 @@ mengarah ke daftar peminjaman atau pengembalian milik pengguna.
 - Jumlah pengguna dan alat hanya menghitung baris aktif; histori transaksi tidak
   dihapus oleh dashboard.
 - Test HTTP terkait terdapat di
-  [`tests/http_auth_test.php`](../../tests/http_auth_test.php): redirect login,
+  [`tests/http_auth_test.php`](../../../tests/http_auth_test.php): redirect login,
   akses dashboard per role, `403` lintas role, dan angka KPI admin. Dokumen ini
   tidak menyatakan test tersebut sudah dijalankan.

@@ -42,19 +42,19 @@ Dokumen ini menjelaskan master data alat, stok, katalog alat aktif, dan unggahan
 
 `KatalogController` memakai `Alat::catalog()` dan `Alat::categories()`. Controller katalog berada di luar cakupan dokumen ini, tetapi method modelnya termasuk dalam inventaris di bawah.
 
-Route didaftarkan di [`app/routes.php`](../../app/routes.php). Proteksi login, role, dan CSRF ada di [`app/Core/App.php`](../../app/Core/App.php).
+Route didaftarkan di [`app/routes.php`](../../../app/routes.php). Proteksi login, role, dan CSRF ada di [`app/Core/App.php`](../../../app/Core/App.php).
 
 ## 4. Dependensi
 
-- [`app/Controllers/AlatController.php`](../../app/Controllers/AlatController.php)
-- [`app/Models/Alat.php`](../../app/Models/Alat.php)
-- [`app/Models/Kategori.php`](../../app/Models/Kategori.php) untuk validasi dan daftar kategori.
-- [`app/Models/ActivityLog.php`](../../app/Models/ActivityLog.php)
-- [`app/Controllers/KatalogController.php`](../../app/Controllers/KatalogController.php)
-- [`app/Services/Auth.php`](../../app/Services/Auth.php)
-- [`app/Core/Session.php`](../../app/Core/Session.php) dan [`app/Core/View.php`](../../app/Core/View.php)
-- Tabel `alat`, `kategori`, dan `peminjaman` di [`database/schema.sql`](../../database/schema.sql)
-- Direktori `public/uploads/alat/` dan konfigurasi penyajian di [`docker/nginx/default.conf`](../../docker/nginx/default.conf) serta [`public/router.php`](../../public/router.php)
+- [`app/Controllers/AlatController.php`](../../../app/Controllers/AlatController.php)
+- [`app/Models/Alat.php`](../../../app/Models/Alat.php)
+- [`app/Models/Kategori.php`](../../../app/Models/Kategori.php) untuk validasi dan daftar kategori.
+- [`app/Models/ActivityLog.php`](../../../app/Models/ActivityLog.php)
+- [`app/Controllers/KatalogController.php`](../../../app/Controllers/KatalogController.php)
+- [`app/Services/Auth.php`](../../../app/Services/Auth.php)
+- [`app/Core/Session.php`](../../../app/Core/Session.php) dan [`app/Core/View.php`](../../../app/Core/View.php)
+- Tabel `alat`, `kategori`, dan `peminjaman` di [`database/schema.sql`](../../../database/schema.sql)
+- Direktori `public/uploads/alat/` dan konfigurasi penyajian di [`docker/nginx/default.conf`](../../../docker/nginx/default.conf) serta [`public/router.php`](../../../public/router.php)
 - `Alat::PER_PAGE = 10`, `FOTO_MAX_BYTES = 2097152`, `FOTO_MIMES`, dan `MAX_UNSIGNED = 4294967295`
 
 ## 5. Alur proses
@@ -142,7 +142,7 @@ Parameter `$existing` pada `savePhoto()` dapat menghapus berkas lama segera sete
 
 ## 9. Inventaris method
 
-### [`app/Controllers/AlatController.php`](../../app/Controllers/AlatController.php)
+### [`app/Controllers/AlatController.php`](../../../app/Controllers/AlatController.php)
 
 | Method | Input | Output | Perilaku aktual |
 |---|---|---|---|
@@ -161,7 +161,7 @@ Parameter `$existing` pada `savePhoto()` dapat menghapus berkas lama segera sete
 | `actorId(): int` (private) | Sesi | ID admin | ID pengguna atau 0. |
 | `render(string $template, array $data, int $status = 200): void` (private) | Template, data, status | HTML | Mengambil dan menghapus flash, lalu merender dengan kontrak view. |
 
-### [`app/Models/Alat.php`](../../app/Models/Alat.php)
+### [`app/Models/Alat.php`](../../../app/Models/Alat.php)
 
 | Method | Input | Output | Perilaku aktual |
 |---|---|---|---|
@@ -188,10 +188,10 @@ Belum ada pengujian yang dijalankan untuk dokumen ini.
 
 | Berkas pengujian | Cakupan yang terlihat dari isi berkas |
 |---|---|
-| [`tests/http_master_data_test.php`](../../tests/http_master_data_test.php) | Akses role dan CSRF alat, daftar/pencarian/pagination, tambah/ubah/hapus, validasi stok, validasi field, audit, unggahan PNG valid, penolakan payload PHP menyamar sebagai PNG, PNG rusak, berkas di atas 2 MB, nama acak, penggantian foto, penghapusan foto, dan penolakan traversal pada `deletePhotoFile()`. |
-| [`tests/http_loans_test.php`](../../tests/http_loans_test.php) | Katalog alat aktif, penyembunyian alat nonaktif, dan interaksi stok dengan peminjaman. |
-| [`tests/security_test.php`](../../tests/security_test.php) | Route privat, pembatasan role, dan kontrak keamanan inti. |
-| [`tests/database/schema_test.php`](../../tests/database/schema_test.php) | Unique `alat.kode`, check `stok_tersedia <= stok_total`, dan foreign key kategori dengan restrict. |
+| [`tests/http_master_data_test.php`](../../../tests/http_master_data_test.php) | Akses role dan CSRF alat, daftar/pencarian/pagination, tambah/ubah/hapus, validasi stok, validasi field, audit, unggahan PNG valid, penolakan payload PHP menyamar sebagai PNG, PNG rusak, berkas di atas 2 MB, nama acak, penggantian foto, penghapusan foto, dan penolakan traversal pada `deletePhotoFile()`. |
+| [`tests/http_loans_test.php`](../../../tests/http_loans_test.php) | Katalog alat aktif, penyembunyian alat nonaktif, dan interaksi stok dengan peminjaman. |
+| [`tests/security_test.php`](../../../tests/security_test.php) | Route privat, pembatasan role, dan kontrak keamanan inti. |
+| [`tests/database/schema_test.php`](../../../tests/database/schema_test.php) | Unique `alat.kode`, check `stok_tersedia <= stok_total`, dan foreign key kategori dengan restrict. |
 
 ## 11. Catatan dan risiko
 

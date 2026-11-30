@@ -48,22 +48,22 @@ Tidak ada route Admin untuk membuat peminjaman. Pencarian `create` atau `store` 
 
 | Dependensi | Peran aktual |
 |---|---|
-| [`app/bootstrap.php`](../../app/bootstrap.php) | Merakit `Alat`, `Peminjaman`, `PeminjamanService`, `Auth`, `Session`, `View`, dan controller secara manual. |
-| [`app/Models/Alat.php`](../../app/Models/Alat.php) | Menyediakan `positiveId()`, `find()`, `catalog()`, dan `categories()`. Detail katalog dan master alat ada di [05 — Alat](05-alat.md). |
-| [`app/Services/Auth.php`](../../app/Services/Auth.php) | Menyediakan pengguna sesi untuk `actorId()` dan tampilan role. |
-| [`app/Core/Session.php`](../../app/Core/Session.php) | Menyimpan flash message dan token CSRF. |
-| [`app/Core/View.php`](../../app/Core/View.php) | Merender template dengan status HTTP. |
-| [`app/Models/ActivityLog.php`](../../app/Models/ActivityLog.php) | Menulis `activity_logs` untuk aksi aplikasi. |
-| [`app/Models/Peminjaman.php`](../../app/Models/Peminjaman.php) | Query, transaksi, row lock, mutasi status, dan mutasi stok. |
-| [`app/Services/PeminjamanService.php`](../../app/Services/PeminjamanService.php) | Validasi input, normalisasi nilai, dan delegasi pembuatan pengajuan. |
-| [`database/schema.sql`](../../database/schema.sql) | Tabel `peminjaman`, `alat`, `users`, dan `activity_logs`; constraint jumlah, tanggal, status, kode unik, serta foreign key. |
-| [`database/routines.sql`](../../database/routines.sql) | Trigger `trg_peminjaman_audit_update` yang menulis audit `status_change`. |
-| [`app/Views/peminjam/alat/index.php`](../../app/Views/peminjam/alat/index.php) | Katalog dan kontrol pencarian/filter. |
-| [`app/Views/peminjam/peminjaman/form.php`](../../app/Views/peminjam/peminjaman/form.php) | Form pengajuan dan ringkasan alat terpilih. |
-| [`app/Views/peminjam/peminjaman/index.php`](../../app/Views/peminjam/peminjaman/index.php) | Riwayat peminjaman Peminjam. |
-| [`app/Views/petugas/persetujuan/index.php`](../../app/Views/petugas/persetujuan/index.php) | Antrean persetujuan dan aksi setuju/tolak. |
-| [`app/Views/admin/peminjaman/index.php`](../../app/Views/admin/peminjaman/index.php) | Daftar, pencarian, dan filter Admin. |
-| [`app/Views/admin/peminjaman/form.php`](../../app/Views/admin/peminjaman/form.php) | Form koreksi dan tombol hapus. |
+| [`app/bootstrap.php`](../../../app/bootstrap.php) | Merakit `Alat`, `Peminjaman`, `PeminjamanService`, `Auth`, `Session`, `View`, dan controller secara manual. |
+| [`app/Models/Alat.php`](../../../app/Models/Alat.php) | Menyediakan `positiveId()`, `find()`, `catalog()`, dan `categories()`. Detail katalog dan master alat ada di [05 — Alat](05-alat.md). |
+| [`app/Services/Auth.php`](../../../app/Services/Auth.php) | Menyediakan pengguna sesi untuk `actorId()` dan tampilan role. |
+| [`app/Core/Session.php`](../../../app/Core/Session.php) | Menyimpan flash message dan token CSRF. |
+| [`app/Core/View.php`](../../../app/Core/View.php) | Merender template dengan status HTTP. |
+| [`app/Models/ActivityLog.php`](../../../app/Models/ActivityLog.php) | Menulis `activity_logs` untuk aksi aplikasi. |
+| [`app/Models/Peminjaman.php`](../../../app/Models/Peminjaman.php) | Query, transaksi, row lock, mutasi status, dan mutasi stok. |
+| [`app/Services/PeminjamanService.php`](../../../app/Services/PeminjamanService.php) | Validasi input, normalisasi nilai, dan delegasi pembuatan pengajuan. |
+| [`database/schema.sql`](../../../database/schema.sql) | Tabel `peminjaman`, `alat`, `users`, dan `activity_logs`; constraint jumlah, tanggal, status, kode unik, serta foreign key. |
+| [`database/routines.sql`](../../../database/routines.sql) | Trigger `trg_peminjaman_audit_update` yang menulis audit `status_change`. |
+| [`app/Views/peminjam/alat/index.php`](../../../app/Views/peminjam/alat/index.php) | Katalog dan kontrol pencarian/filter. |
+| [`app/Views/peminjam/peminjaman/form.php`](../../../app/Views/peminjam/peminjaman/form.php) | Form pengajuan dan ringkasan alat terpilih. |
+| [`app/Views/peminjam/peminjaman/index.php`](../../../app/Views/peminjam/peminjaman/index.php) | Riwayat peminjaman Peminjam. |
+| [`app/Views/petugas/persetujuan/index.php`](../../../app/Views/petugas/persetujuan/index.php) | Antrean persetujuan dan aksi setuju/tolak. |
+| [`app/Views/admin/peminjaman/index.php`](../../../app/Views/admin/peminjaman/index.php) | Daftar, pencarian, dan filter Admin. |
+| [`app/Views/admin/peminjaman/form.php`](../../../app/Views/admin/peminjaman/form.php) | Form koreksi dan tombol hapus. |
 
 Katalog memakai `Alat::positiveId()` untuk menolak `0`, angka negatif, dan string bercampur huruf. `Alat::catalog()` hanya mengambil `is_active = 1`, mencari `kode` atau `nama` maksimal 100 karakter, memfilter `kategori_id`, dan memakai halaman 10 baris. `KatalogController` tidak menggandakan aturan tersebut; method dan tampilan katalog dijelaskan pada modul 05.
 
@@ -123,7 +123,7 @@ Katalog memakai `Alat::positiveId()` untuk menolak `0`, angka negatif, dan strin
 
 ## 9. Inventaris method
 
-### [`app/Controllers/KatalogController.php`](../../app/Controllers/KatalogController.php)
+### [`app/Controllers/KatalogController.php`](../../../app/Controllers/KatalogController.php)
 
 | Method | Input | Proses | Output |
 |---|---|---|---|
@@ -132,7 +132,7 @@ Katalog memakai `Alat::positiveId()` untuk menolak `0`, angka negatif, dan strin
 | `pageParam(): int` (private) | `$_GET['page']` | Menerima hanya string 1–7 digit; nilai lain menjadi 1. | Nomor halaman. |
 | `render(string $template, array $data, int $status = 200): void` (private) | Template, data, status | Mengambil flash, menghapusnya, menambahkan user/role/CSRF, memanggil `View::render()`. | Response HTML. |
 
-### [`app/Controllers/PeminjamanController.php`](../../app/Controllers/PeminjamanController.php)
+### [`app/Controllers/PeminjamanController.php`](../../../app/Controllers/PeminjamanController.php)
 
 | Method | Input | Proses | Output |
 |---|---|---|---|
@@ -146,7 +146,7 @@ Katalog memakai `Alat::positiveId()` untuk menolak `0`, angka negatif, dan strin
 | `notFound(): void` (private) | Tidak ada | Mengirim `404` dan HTML alat tidak ditemukan. | Response `404`. |
 | `render(string $template, array $data, int $status = 200): void` (private) | Template, data, status | Mengambil flash, menambahkan data sesi, merender view. | Response HTML. |
 
-### [`app/Controllers/ApprovalController.php`](../../app/Controllers/ApprovalController.php)
+### [`app/Controllers/ApprovalController.php`](../../../app/Controllers/ApprovalController.php)
 
 | Method | Input | Proses | Output |
 |---|---|---|---|
@@ -160,7 +160,7 @@ Katalog memakai `Alat::positiveId()` untuk menolak `0`, angka negatif, dan strin
 | `notFound(): void` (private) | Tidak ada | Mengirim `404` halaman pengajuan tidak ditemukan. | Response `404`. |
 | `render(string $template, array $data, int $status = 200): void` (private) | Template, data, status | Mengambil flash, menambahkan data sesi, merender view. | Response HTML. |
 
-### [`app/Controllers/AdminPeminjamanController.php`](../../app/Controllers/AdminPeminjamanController.php)
+### [`app/Controllers/AdminPeminjamanController.php`](../../../app/Controllers/AdminPeminjamanController.php)
 
 | Method | Input | Proses | Output |
 |---|---|---|---|
@@ -178,7 +178,7 @@ Katalog memakai `Alat::positiveId()` untuk menolak `0`, angka negatif, dan strin
 | `abort(int $status, string $title, string $message): void` (private) | Status, judul, pesan | Mengirim status dan HTML error dengan tautan kembali. | Response error. |
 | `render(string $template, array $data, int $status = 200): void` (private) | Template, data, status | Mengambil flash, menambahkan data sesi, merender view. | Response HTML. |
 
-### [`app/Models/Peminjaman.php`](../../app/Models/Peminjaman.php)
+### [`app/Models/Peminjaman.php`](../../../app/Models/Peminjaman.php)
 
 | Method | Input | Proses | Output |
 |---|---|---|---|
@@ -193,7 +193,7 @@ Katalog memakai `Alat::positiveId()` untuk menolak `0`, angka negatif, dan strin
 | `adminDelete(int $id, int $actorId): string` | ID, aktor | Transaksi; lock baris; cek status; hapus; audit; commit. | `deleted`, `missing`, atau `not_deletable`. |
 | `paginate(string $select, string $countSql, array $params, int $page): array` (private) | SQL, parameter, halaman | Menghitung total dan mengambil halaman `PER_PAGE` (10). | `items`, `total`, `totalPages`. |
 
-### [`app/Services/PeminjamanService.php`](../../app/Services/PeminjamanService.php)
+### [`app/Services/PeminjamanService.php`](../../../app/Services/PeminjamanService.php)
 
 | Method | Input | Proses | Output |
 |---|---|---|---|
@@ -210,11 +210,11 @@ Belum ada pengujian yang dijalankan untuk dokumen ini. Tabel hanya memetakan ske
 
 | Berkas pengujian | Cakupan yang terlihat dari isi berkas |
 |---|---|
-| [`tests/http_loans_test.php`](../../tests/http_loans_test.php) | Role katalog dan antrean, pencarian/filter/pagination katalog, form pengajuan, validasi create, kepemilikan dari sesi, stok `pending` tidak berubah, audit create, approve/reject, stok berkurang tepat sekali, penolakan tanpa stok, stok kurang, alat nonaktif, dan persetujuan bersamaan. |
-| [`tests/http_backoffice_test.php`](../../tests/http_backoffice_test.php) | Daftar/filter/cari Admin, form edit, validasi jumlah, CSRF, koreksi `pending`, penolakan koreksi `approved`, penghapusan `rejected`, penolakan hapus `approved`, dan audit koreksi. |
-| [`tests/database/schema_test.php`](../../tests/database/schema_test.php) | Constraint `jumlah > 0`, urutan tanggal, kode unik, foreign key, dan trigger audit status. |
-| [`tests/security_test.php`](../../tests/security_test.php) | Pencocokan parameter route, termasuk pola `/peminjam/peminjaman/{id}`; bukan pengujian alur bisnis modul. |
-| [`tests/http_auth_test.php`](../../tests/http_auth_test.php) | Login dan pembatasan akses dashboard; tidak memeriksa stok atau persetujuan. |
+| [`tests/http_loans_test.php`](../../../tests/http_loans_test.php) | Role katalog dan antrean, pencarian/filter/pagination katalog, form pengajuan, validasi create, kepemilikan dari sesi, stok `pending` tidak berubah, audit create, approve/reject, stok berkurang tepat sekali, penolakan tanpa stok, stok kurang, alat nonaktif, dan persetujuan bersamaan. |
+| [`tests/http_backoffice_test.php`](../../../tests/http_backoffice_test.php) | Daftar/filter/cari Admin, form edit, validasi jumlah, CSRF, koreksi `pending`, penolakan koreksi `approved`, penghapusan `rejected`, penolakan hapus `approved`, dan audit koreksi. |
+| [`tests/database/schema_test.php`](../../../tests/database/schema_test.php) | Constraint `jumlah > 0`, urutan tanggal, kode unik, foreign key, dan trigger audit status. |
+| [`tests/security_test.php`](../../../tests/security_test.php) | Pencocokan parameter route, termasuk pola `/peminjam/peminjaman/{id}`; bukan pengujian alur bisnis modul. |
+| [`tests/http_auth_test.php`](../../../tests/http_auth_test.php) | Login dan pembatasan akses dashboard; tidak memeriksa stok atau persetujuan. |
 
 ## 11. Catatan dan risiko
 
@@ -222,5 +222,5 @@ Belum ada pengujian yang dijalankan untuk dokumen ini. Tabel hanya memetakan ske
 - `GET /admin/peminjaman/{id}/edit` tidak menolak status non-`pending`; penolakan baru terjadi pada POST. Form juga menampilkan tombol hapus untuk semua status, meskipun server menolak penghapusan baris yang tidak boleh dihapus.
 - `Peminjaman::adminUpdate()` memeriksa `rowCount() === 1`. Pada MySQL, update tanpa perubahan nilai dapat menghasilkan `rowCount()` 0 sehingga controller menampilkan `409` seolah status berubah. Perilaku ini berasal dari konfigurasi PDO yang tidak memakai `MYSQL_ATTR_FOUND_ROWS`.
 - Pesan `insufficient` pada controller memakai `stok_tersedia` dari baris yang dibaca sebelum model mengunci ulang. Nilai pada pesan dapat sedikit tertinggal, tetapi keputusan tetap memakai stok yang dikunci.
-- Audit `status_change` bergantung pada import [`database/routines.sql`](../../database/routines.sql). Tanpa trigger tersebut, perubahan status tetap terjadi tetapi tidak menghasilkan baris audit status.
+- Audit `status_change` bergantung pada import [`database/routines.sql`](../../../database/routines.sql). Tanpa trigger tersebut, perubahan status tetap terjadi tetapi tidak menghasilkan baris audit status.
 - Stok hanya berubah pada approve dan verify pengembalian. Koreksi atau penghapusan peminjaman tidak boleh dipakai untuk menyeimbangkan stok secara manual.

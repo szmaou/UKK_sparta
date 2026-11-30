@@ -1,7 +1,7 @@
 # SPARTA — Design Handoff & Audit Awal (Master Admin CRUD Focus)
 
 > **Fase:** Eksekusi Terfokus — Master Admin CRUD (Pengguna, Kategori, Alat)  
-> **Acuan Spesifikasi:** `docs/DESIGN.md` (Section 9.3 Pengguna, Section 9.4 Kategori, Section 9.5 Alat)  
+> **Acuan Spesifikasi:** `docs/produk/DESIGN.md` (Section 9.3 Pengguna, Section 9.4 Kategori, Section 9.5 Alat)  
 > **Coverage Tracker:** `/home/san/Documents/sparta/design/coverage.json`  
 > **Log Validasi:** `/home/san/Documents/sparta/design/master-admin-validation.log`, `/home/san/Documents/sparta/design/modules-validation.log`  
 > **Tanggal Artefak:** 16 November 2026  
