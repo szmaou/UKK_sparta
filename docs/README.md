@@ -49,7 +49,8 @@ Gambar dan diagram pendukung.
 
 | Berkas | Keterangan |
 |---|---|
-| [`aset/erd.drawio.png`](aset/erd.drawio.png) | Entity Relationship Diagram |
+| [`aset/erd.drawio.png`](aset/erd.drawio.png) | Entity Relationship Diagram (draw.io) |
+| [`aset/erd.phpmyadmin.png`](aset/erd.phpmyadmin.png) | Entity Relationship Diagram (ekspor phpMyAdmin) |
 | [`aset/flowchart/`](aset/flowchart/) | Flowchart login, peminjaman, pengembalian |
 | [`aset/screenshot/`](aset/screenshot/) | Screenshot antarmuka untuk lampiran |
 
