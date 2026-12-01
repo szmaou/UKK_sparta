@@ -54,6 +54,8 @@ Gambar dan diagram pendukung.
 | [`aset/erd.phpmyadmin.png`](aset/erd.phpmyadmin.png) | Entity Relationship Diagram (ekspor phpMyAdmin) |
 | [`aset/flowchart/`](aset/flowchart/) | Flowchart login, peminjaman, pengembalian |
 | [`aset/screenshot/`](aset/screenshot/) | Screenshot antarmuka untuk lampiran |
+| [`aset/github-ci.png`](aset/github-ci.png) | Bukti CI GitHub Actions lulus |
+| [`aset/unit-test.png`](aset/unit-test.png) | Bukti hasil unit test seluruh suite |
 
 ## arsip/
 
