@@ -8,7 +8,8 @@ Server-rendered PHP 8.2+ MVC over MariaDB. No Composer: `app/autoload.php` maps 
 npm run build                          # rebuild public/assets/css/app.css (tracked; run after adding/changing classes in views)
 php -S 127.0.0.1:8000 -t public public/router.php   # dev server; docroot MUST be public/
 php database/seeders/seed.php          # seed local DB (Docker uses database/seeders/seed.sql instead)
-php tests/http_returns_test.php        # one test = one file, no runner
+php tests/http_returns_test.php        # one test = one file
+php tests/all_test.php                 # whole suite in order; exit 0/1/2
 ```
 
 Test order: `database_config`, `security`, `database/schema`, `http_auth`, `http_master_data`, `http_users`, `http_loans`, `http_returns`, `http_backoffice`. HTTP tests start their own PHP server and need the PHP `curl` extension. Exit `2` = skipped (DB unreachable/non-disposable), not pass. Locally the fixtures refuse anything but `127.0.0.1:33306`; add `SPARTA_ALLOW_NONDISPOSABLE_DB=1` to run against `3306`. Each test owns a prefix (`IRT-`, `TST-`, `ITLN-`, …) and deletes only those rows — never aim them at real data.
