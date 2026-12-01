@@ -11,6 +11,7 @@ Dokumen Word untuk pengumpulan UKK.
 | [`laporan/Laporan-UKK-SPARTA.docx`](laporan/Laporan-UKK-SPARTA.docx) | Laporan utama UKK SPARTA |
 | [`laporan/Lampiran-Dokumentasi.docx`](laporan/Lampiran-Dokumentasi.docx) | Lampiran screenshot: login, dashboard Admin, form peminjaman |
 | [`laporan/FormatLaporan_UKK_PPLG_2026-2027.docx`](laporan/FormatLaporan_UKK_PPLG_2026-2027.docx) | Template format laporan UKK |
+| [`laporan/POTONGAN-KODE-SUMBER.md`](laporan/POTONGAN-KODE-SUMBER.md) | Kutipan kode autentikasi, transaksi, dan kalkulasi denda |
 
 ## produk/
 
